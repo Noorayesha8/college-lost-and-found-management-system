@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Lost Reports{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h2>
+<i class="bi bi-search"></i>
+Lost Reports
+<form method="GET" class="row g-3 mb-4">
+
+    <div class="col-md-5">
+    
+    <input
+    type="text"
+    name="search"
+    class="form-control"
+    placeholder="Search by Item Name..."
+    value="{{ search }}">
+    
+    </div>
+    
+    <div class="col-md-4">
+    
+    <select
+    name="category"
+    class="form-select">
+    
+    <option value="">All Categories</option>
+    
+    <option value="Electronics"
+    {% if category=="Electronics" %}selected{% endif %}>
+    Electronics
+    </option>
+    
+    <option value="Books"
+    {% if category=="Books" %}selected{% endif %}>
+    Books
+    </option>
+    
+    <option value="Bags"
+    {% if category=="Bags" %}selected{% endif %}>
+    Bags
+    </option>
+    
+    <option value="Wallet"
+    {% if category=="Wallet" %}selected{% endif %}>
+    Wallet
+    </option>
+    
+    <option value="ID Card"
+    {% if category=="ID Card" %}selected{% endif %}>
+    ID Card
+    </option>
+    
+    <option value="Keys"
+    {% if category=="Keys" %}selected{% endif %}>
+    Keys
+    </option>
+    
+    <option value="Clothing"
+    {% if category=="Clothing" %}selected{% endif %}>
+    Clothing
+    </option>
+    
+    <option value="Others"
+    {% if category=="Others" %}selected{% endif %}>
+    Others
+    </option>
+    
+    </select>
+    
+    </div>
+    
+    <div class="col-md-3">
+    
+    <button class="btn btn-primary w-100">
+    
+    <i class="bi bi-search"></i>
+    
+    Search
+    
+    </button>
+    
+    </div>
+    
+    </form>
+</h2>
+
+<a href="/admin/dashboard" class="btn btn-secondary">
+Back
+</a>
+
+</div>
+
+{% if items %}
+
+<div class="row">
+
+{% for item in items %}
+
+<div class="col-lg-4 mb-4">
+
+<div class="card shadow h-100">
+
+{% if item.image %}
+
+<img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+class="card-img-top"
+style="height:220px;object-fit:cover;">
+
+{% endif %}
+
+<div class="card-body">
+
+<h4>{{ item.item_name }}</h4>
+
+<p><strong>Category:</strong> {{ item.category }}</p>
+
+<p><strong>Description:</strong> {{ item.description }}</p>
+
+<p><strong>Location:</strong> {{ item.location }}</p>
+
+<p><strong>Date:</strong> {{ item.date }}</p>
+
+<span class="badge bg-danger">
+{{ item.status }}
+</span>
+
+</div>
+
+<div class="card-footer">
+
+<div class="d-grid gap-2">
+
+    <a href="/admin/match/{{ item.id }}" class="btn btn-success">
+        Find Matches (ID: {{ item.id }})
+    </a>
+
+<a href="/admin/delete/{{item.id}}" class="btn btn-outline-danger">
+Delete
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info text-center">
+No lost reports available.
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

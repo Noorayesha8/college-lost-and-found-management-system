@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Match Item{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">
+    Possible Matches
+</h2>
+
+<div class="card shadow mb-5">
+
+<div class="card-header bg-danger text-white">
+
+<h4>Lost Item</h4>
+
+</div>
+
+<div class="card-body">
+
+<h5>{{ lost_item.item_name }}</h5>
+
+<p><strong>Category:</strong> {{ lost_item.category }}</p>
+
+<p><strong>Location:</strong> {{ lost_item.location }}</p>
+
+<p><strong>Description:</strong> {{ lost_item.description }}</p>
+
+</div>
+
+</div>
+
+<h3 class="mb-3">
+
+Matching Found Items
+
+</h3>
+
+{% if matches %}
+
+<div class="row">
+
+    {% for item, score,reasons in matches %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow h-100">
+    {% if loop.first %}
+
+    <div class="badge bg-success fs-6">
+    
+    🥇 BEST MATCH
+    
+    </div>
+    
+    {% endif %}
+    {% if score >= 85 %}
+
+    <p class="fw-bold text-success">
+    
+    Recommendation:
+    
+    Highly likely to be the same item.
+    
+    </p>
+    
+    {% elif score >= 60 %}
+    
+    <p class="fw-bold text-warning">
+    
+    Recommendation:
+    
+    Manual verification recommended.
+    
+    </p>
+    
+    {% else %}
+    
+    <p class="fw-bold text-danger">
+    
+    Recommendation:
+    
+    Low probability match.
+    
+    </p>
+    
+    {% endif %}    
+{% if item.image %}
+
+<img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+class="card-img-top"
+style="height:220px;object-fit:cover;">
+
+{% endif %}
+
+<div class="card-body">
+
+<h5>{{ item.item_name }}</h5>
+
+<p><strong>Location:</strong> {{ item.location }}</p>
+
+<p><strong>Description:</strong> {{ item.description }}</p>
+<h5 class="text-success">
+
+    AI Match Score
+    
+    </h5>
+    
+    <div class="progress mb-3">
+    
+    <div
+    class="progress-bar
+    {% if score >= 85 %}
+    bg-success
+    {% elif score >= 60 %}
+    bg-warning
+    {% else %}
+    bg-danger
+    {% endif %}"
+    
+    role="progressbar"
+    
+    style="width: {{score}}%;">
+    
+    {{score}}%
+    
+    </div>
+    
+    </div>
+    
+    {% if score >= 85 %}
+    
+    <div class="alert alert-success">
+    
+    🟢 High Confidence Match
+    
+    </div>
+    
+    {% elif score >= 60 %}
+    
+    <div class="alert alert-warning">
+    
+    🟡 Medium Confidence Match
+    
+    </div>
+    
+    {% else %}
+    
+    <div class="alert alert-danger">
+    
+    🔴 Low Confidence Match
+    
+    </div>
+    
+    {% endif %}
+    <h6>
+
+        Why this match?
+        
+        </h6>
+        
+        <ul>
+        
+        {% for reason in reasons %}
+        
+        <li>{{reason}}</li>
+        
+        {% endfor %}
+        
+        </ul>
+</div>
+
+<div class="card-footer">
+
+<a href="/admin/markmatched/{{lost_item.id}}/{{item.id}}"
+class="btn btn-success w-100">
+
+Mark as Matched
+{% if item.status=="Found" and item.claim_status=="None" %}
+
+<a href="/claim/{{item.id}}" class="btn btn-warning">
+
+Claim Item
+
+</a>
+
+{% endif %}
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning">
+
+No matching found items.
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

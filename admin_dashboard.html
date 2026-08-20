@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- Welcome Card -->
+    <div class="row mb-4">
+
+        <div class="col">
+
+            <div class="card shadow border-0 bg-danger text-white">
+
+                <div class="card-body">
+
+                    <h2>
+                        <i class="bi bi-shield-lock-fill"></i>
+                        Welcome, {{ session["username"] }}
+                    </h2>
+
+                    <p class="mb-0">
+                        Manage lost reports and found items.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <i class="bi bi-people-fill display-4 text-primary"></i>
+
+                    <h5 class="mt-3">Students</h5>
+
+                    <h2>{{ total_users }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <i class="bi bi-box-seam display-4 text-danger"></i>
+
+                    <h5 class="mt-3">Lost Items</h5>
+
+                    <h2>{{ lost_items }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <i class="bi bi-check-circle-fill display-4 text-success"></i>
+
+                    <h5 class="mt-3">Found Items</h5>
+
+                    <h2>{{ found_items }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="col-md-3 mb-3">
+
+        <div class="card text-white bg-success shadow">
+        
+        <div class="card-body text-center">
+        
+        <h2>{{ matched_items }}</h2>
+        
+        <p>Matched Items</p>
+        
+        </div>
+        
+        </div>
+        
+        </div>
+
+    <!-- Action Cards -->
+    <div class="row mt-3">
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-plus-circle-fill display-1 text-success"></i>
+
+                    <h4 class="mt-3">Add Found Item</h4>
+
+                    <p>
+                        Add newly found items to the database.
+                    </p>
+
+                    <a href="/admin/found"
+                       class="btn btn-success w-100">
+                        Add Item
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-card-list display-1 text-primary"></i>
+
+                    <h4 class="mt-3">Lost Reports</h4>
+
+                    <p>
+                        View all reports submitted by students.
+                    </p>
+
+                    <a href="/admin/lost"
+                      class="btn btn-primary w-100">
+                      View Lost Reports
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-arrow-repeat display-1 text-warning"></i>
+
+                    <h4 class="mt-3">Match Items</h4>
+
+                    <p>
+                        Find possible matches between lost and found items.
+                    </p>
+
+                    <a href="/admin/lost"
+   class="btn btn-success w-100">
+    Find Matches
+</a>
+                    <a href="/admin/found-items"
+                       class="btn btn-success w-100">
+                       View Found Items
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<hr class="my-5">
+
+<h3 class="text-center mb-4">
+System Analytics
+</h3>
+
+<canvas id="analyticsChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById("analyticsChart");
+
+new Chart(ctx, {
+
+    type: "pie",
+
+    data: {
+
+        labels: [
+
+            "Lost",
+
+            "Found",
+
+            "Matched"
+
+        ],
+
+        datasets: [{
+
+            data: [
+
+                {{ lost_items }},
+
+                {{ found_items }},
+
+                {{ matched_items }}
+
+            ]
+
+        }]
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

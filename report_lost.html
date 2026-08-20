@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Report Lost Item{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card shadow border-0">
+
+<div class="card-header bg-danger text-white">
+
+<h3>
+
+<i class="bi bi-box-seam-fill"></i>
+
+Report Lost Item
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST"
+      enctype="multipart/form-data">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Item Name
+
+</label>
+
+<input
+type="text"
+name="item_name"
+class="form-control"
+placeholder="Example: iPhone 14"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Category
+
+</label>
+
+<select
+name="category"
+class="form-select"
+required>
+
+<option value="">
+Choose Category
+</option>
+
+<option>Electronics</option>
+
+<option>Bags</option>
+
+<option>Books</option>
+
+<option>ID Card</option>
+
+<option>Keys</option>
+
+<option>Wallet</option>
+
+<option>Jewellery</option>
+
+<option>Clothing</option>
+
+<option>Others</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Description
+
+</label>
+
+<textarea
+name="description"
+rows="4"
+class="form-control"
+placeholder="Describe the item..."
+required></textarea>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Lost Location
+
+</label>
+
+<input
+type="text"
+name="location"
+class="form-control"
+placeholder="Example: Library"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Date Lost
+
+</label>
+
+<input
+type="date"
+name="date"
+class="form-control"
+required>
+
+</div>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Upload Image
+
+</label>
+
+<input
+type="file"
+name="image"
+class="form-control"
+accept="image/*"
+onchange="previewImage(event)">
+
+</div>
+
+<div class="text-center mb-4">
+
+<img
+id="preview"
+class="img-thumbnail d-none"
+style="max-height:250px;">
+
+</div>
+
+<div class="d-grid">
+
+<button
+class="btn btn-danger btn-lg">
+
+<i class="bi bi-send-fill"></i>
+
+Submit Report
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function previewImage(event){
+
+const preview=document.getElementById("preview");
+
+preview.src=URL.createObjectURL(event.target.files[0]);
+
+preview.classList.remove("d-none");
+
+}
+
+</script>
+
+{% endblock %}
